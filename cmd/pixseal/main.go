@@ -21,7 +21,7 @@ func main() {
 	case "open":
 		opencmd := flag.NewFlagSet("open", flag.ExitOnError)
 		imageurl := opencmd.String("image", "", "The image to open - path to the image (required)")
-
+		printimage := opencmd.Bool("printimage", false, "Prints the pixel array of the image (default false)")
 		if err := opencmd.Parse(os.Args[2:]); err != nil {
 			fmt.Fprintf(os.Stderr, "Error parsing flags: %v\n", err)
 			os.Exit(1)
@@ -31,10 +31,14 @@ func main() {
 			opencmd.Usage()
 			os.Exit(1)
 		}
-		if _, err := Read.OpenImage(*imageurl); err != nil {
+		data, err := Read.OpenImage(*imageurl)
+		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error opening image: %v\n", err)
 			os.Exit(1)
+		}
 
+		if *printimage {
+			Read.PrintPixels(data.Img)
 		}
 
 	default:
