@@ -1,10 +1,11 @@
 package main
 
 import (
+	"Pixseal/internal/Read"
 	"Pixseal/internal/version"
+	"flag"
 	"fmt"
 	"os"
-	_ "os"
 )
 
 func main() {
@@ -17,6 +18,25 @@ func main() {
 		printUsage()
 	case "version":
 		fmt.Printf("Pixseal Version %v\n", version.Version)
+	case "open":
+		opencmd := flag.NewFlagSet("open", flag.ExitOnError)
+		imageurl := opencmd.String("image", "", "The image to open - path to the image (required)")
+
+		if err := opencmd.Parse(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "Error parsing flags: %v\n", err)
+			os.Exit(1)
+		}
+		if *imageurl == "" {
+			fmt.Fprintln(os.Stderr, "Error: --image flag is required")
+			opencmd.Usage()
+			os.Exit(1)
+		}
+		if _, err := Read.OpenImage(*imageurl); err != nil {
+			fmt.Fprintf(os.Stderr, "Error opening image: %v\n", err)
+			os.Exit(1)
+
+		}
+
 	default:
 		_, err := fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
 		if err != nil {
@@ -28,12 +48,13 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Println("Pexseal — Self-Verifying Cryptographic Steganography")
+	fmt.Println("Pixseal — Self-Verifying Cryptographic Steganography")
 	fmt.Println()
 	fmt.Println("Usage:")
 	fmt.Println("Pexseal <command> [arguments]")
 	fmt.Println()
 	fmt.Println("Commands:")
-	fmt.Println("  version                             Print Mentor version")
+	fmt.Println("  version                             Print Pixseal version")
 	fmt.Println("  help                                Show available commands")
+	fmt.Println("  open                                Read the image")
 }
