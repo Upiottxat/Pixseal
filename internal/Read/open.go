@@ -26,6 +26,7 @@ func OpenImage(imagePath string) (*Imagedata, error) {
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error Decoding   the image file  : %v", err)
+		return nil, err
 	}
 
 	return &Imagedata{

@@ -22,6 +22,7 @@ func main() {
 		opencmd := flag.NewFlagSet("open", flag.ExitOnError)
 		imageurl := opencmd.String("image", "", "The image to open - path to the image (required)")
 		printimage := opencmd.Bool("printimage", false, "Prints the pixel array of the image (default false)")
+		info := opencmd.Bool("info", false, "Prints the image info  (default false)")
 		if err := opencmd.Parse(os.Args[2:]); err != nil {
 			fmt.Fprintf(os.Stderr, "Error parsing flags: %v\n", err)
 			os.Exit(1)
@@ -39,6 +40,9 @@ func main() {
 
 		if *printimage {
 			Read.PrintPixels(data.Img)
+		}
+		if *info {
+			Read.PrintImageInfo(data)
 		}
 
 	default:
@@ -61,4 +65,11 @@ func printUsage() {
 	fmt.Println("  version                             Print Pixseal version")
 	fmt.Println("  help                                Show available commands")
 	fmt.Println("  open                                Read the image")
+
+
+	fmt.Println("Flags for 'open'")
+	fmt.Println("  --image <phase>          Path to the image (required)")
+	fmt.Println("  --info                   Print the image information (default false)")
+	fmt.Println("  --printimage             Print the pixel array of the image (default false)")
+
 }
