@@ -1,6 +1,7 @@
 package main
 
 import (
+	"Pixseal/internal/Encryption"
 	"Pixseal/internal/Read"
 	"Pixseal/internal/version"
 	"flag"
@@ -45,6 +46,32 @@ func main() {
 			Read.PrintImageInfo(data)
 		}
 
+	case "encrypt":
+		encryptcmd := flag.NewFlagSet("Verify and encrypt data into the image", flag.ExitOnError)
+		imageurl := encryptcmd.String("image", "", "The image to open - path to the image (required)")
+		password := encryptcmd.String("password", "", "The password to encrypt  (required)")
+		outputdir := encryptcmd.String("outputdir", "", "The output directory (default: \"\")")
+		if err := encryptcmd.Parse(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "Error parsing flags: %v\n", err)
+			os.Exit(1)
+		}
+
+		if *imageurl == "" {
+			fmt.Fprintln(os.Stderr, "Error: --image flag is required")
+			encryptcmd.Usage()
+			os.Exit(1)
+		}
+		if *password == "" {
+			fmt.Fprintln(os.Stderr, "Error: --password flag is required")
+			encryptcmd.Usage()
+			os.Exit(1)
+		}
+		err := Encryption.Encrypt(*imageurl, *password, *outputdir)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error encrypting image: %v\n", err)
+			os.Exit(1)
+		}
+
 	default:
 		_, err := fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
 		if err != nil {
@@ -65,7 +92,6 @@ func printUsage() {
 	fmt.Println("  version                             Print Pixseal version")
 	fmt.Println("  help                                Show available commands")
 	fmt.Println("  open                                Read the image")
-
 
 	fmt.Println("Flags for 'open'")
 	fmt.Println("  --image <phase>          Path to the image (required)")

@@ -21,3 +21,8 @@ func savePNG(outpath string, img image.Image) error {
 	defer f.Close()
 	return png.Encode(f, img)
 }
+func GetPixelArray(img image.Image) []uint8 {
+	rgba := ToNRGBA(img)
+	return rgba.Pix
+
+}
