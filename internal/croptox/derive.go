@@ -18,7 +18,7 @@ type Keys struct {
 }
 
 func GenerateSalts() ([]byte, error) {
-	salt := make([]byte, 64)
+	salt := make([]byte, 32)
 	_, err := rand.Read(salt)
 	if err != nil {
 		return nil, err
@@ -55,7 +55,7 @@ func DeriveKeys(password string, salt []byte, width, height uint32) (*Keys, erro
 		return nil, err
 
 	}
-	KEncrypt, err := derive("Pixseal/K_Encrypt/v1", 16)
+	KEncrypt, err := derive("Pixseal/K_Encrypt/v1", 32)
 	if err != nil {
 		return nil, err
 	}
