@@ -5,6 +5,7 @@ import (
 	"image/draw"
 	"image/png"
 	"os"
+	"path/filepath"
 )
 
 func ToNRGBA(img image.Image) *image.NRGBA {
@@ -13,7 +14,15 @@ func ToNRGBA(img image.Image) *image.NRGBA {
 	draw.Draw(dst, bounds, img, bounds.Min, draw.Src)
 	return dst
 }
-func savePNG(outpath string, img image.Image) error {
+func CreateImagefrompixels(pixels []uint8, bounds image.Rectangle) *image.NRGBA {
+	img := image.NewNRGBA(bounds)
+	copy(img.Pix, pixels)
+	return img
+}
+func SavePNG(outpath string, img image.Image) error {
+	if err := os.MkdirAll(filepath.Dir(outpath), 0755); err != nil {
+		return err
+	}
 	f, err := os.Create(outpath)
 	if err != nil {
 		return err
