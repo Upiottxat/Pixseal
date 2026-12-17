@@ -8,7 +8,9 @@ import (
 	"Pixseal/internal/read"
 	"Pixseal/internal/selection"
 	"Pixseal/internal/signature"
+	"Pixseal/internal/version"
 	"errors"
+	"fmt"
 )
 
 func Decrypt(imageurl string, password string) (string, error) {
@@ -26,9 +28,12 @@ func Decrypt(imageurl string, password string) (string, error) {
 		return "", err
 	}
 
-	salt, nonce, dataLen, err := header.ReadHeader(headerIndices, pixelarray)
+	ver, salt, nonce, dataLen, err := header.ReadHeader(headerIndices, pixelarray)
 	if err != nil {
 		return "", err
+	}
+	if ver != version.Version {
+		return "", fmt.Errorf("unsupported or invalid Pixseal version: %q", ver)
 	}
 
 	keys, err := croptox.DeriveKeys(password, salt, width, height)

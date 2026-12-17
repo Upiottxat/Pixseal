@@ -73,6 +73,8 @@ func main() {
 			os.Exit(1)
 		}
 
+		fmt.Printf("Pixseal Version %v\n", version.Version)
+
 		err := encryption.Encrypt(*imageurl, *password, *data, *outputdir)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error encrypting image: %v\n", err)

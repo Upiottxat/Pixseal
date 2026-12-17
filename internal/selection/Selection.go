@@ -3,7 +3,6 @@ package selection
 import (
 	"encoding/binary"
 	"errors"
-	"fmt"
 	rand2 "math/rand/v2"
 )
 
@@ -18,7 +17,7 @@ func Selector(pixelarray []uint8, kShuffle []byte) (*imagePixelData, error) {
 	if totalRGBChannels < 1500 {
 		return nil, errors.New("pixel length of the image is very short consider at least 40x40 image")
 	}
-	fmt.Printf("%v  numbers of characters can be stored in this image approx", ((totalRGBChannels-1500)/8)/7)
+
 
 	allRGBIndices := make([]uint32, totalRGBChannels)
 	idx := 0

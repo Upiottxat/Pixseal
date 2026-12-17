@@ -37,6 +37,7 @@ func Encrypt(imageurl string, password string, data string, outputdir string) er
 	if err != nil {
 		return err
 	}
+	fmt.Printf("Approximately %d characters can be stored in this image\n", len(imagePixelData.DataPixelIndicesRGB)/56)
 	nonce, ciphertext, err := croptox.Encrypt([]byte(data), keys.KEncrypt)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error encrypting image: %v\n", err)
