@@ -119,3 +119,7 @@ internal/
 - [Architecture](docs/architecture.md) — Package dependencies, data flow, and pixel layout
 - [Security Model](docs/security.md) — Cryptographic primitives, key separation, and constraints
 - [CLI Reference](docs/cli-reference.md) — Commands, flags, and examples
+
+## License
+
+Licensed under the [MIT License](LICENSE).
