@@ -123,3 +123,7 @@ internal/
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Author
+
+Created by **Abhishek Saini** ([Upiottxat](https://github.com/Upiottxat)).
