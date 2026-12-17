@@ -119,6 +119,7 @@ internal/
 - [Architecture](docs/architecture.md) — Package dependencies, data flow, and pixel layout
 - [Security Model](docs/security.md) — Cryptographic primitives, key separation, and constraints
 - [CLI Reference](docs/cli-reference.md) — Commands, flags, and examples
+- [Roadmap](docs/roadmap.md) — Planned improvements for `v1.0.1` and `v1.1.0`
 
 ## License
 
